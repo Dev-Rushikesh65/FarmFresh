@@ -214,7 +214,7 @@
             <div class="tab-content" id="authTabContent">
                 <!-- Login Panel -->
                 <div class="tab-pane fade ${param.tab != 'signup' ? 'show active' : ''}" id="login-pane" role="tabpanel">
-                    <form action="login" method="POST">
+                    <form action="${pageContext.request.contextPath}/login" method="POST">
                         <div class="mb-4">
                             <label for="loginEmail" class="form-label">Email Address</label>
                             <div class="input-group">
@@ -249,7 +249,7 @@
                     </div>
 
                     <!-- Buyer Registration Form -->
-                    <form id="formBuyer" action="register/buyer" method="POST" style="${param.role != 'farmer' ? '' : 'display:none;'}">
+                    <form id="formBuyer" action="${pageContext.request.contextPath}/register/buyer" method="POST" style="${param.role != 'farmer' ? '' : 'display:none;'}">
                         <div class="mb-3">
                             <label for="buyerName" class="form-label">Full Name</label>
                             <input type="text" class="form-control border-2" id="buyerName" name="name" placeholder="John Doe" required ${param.role != 'farmer' ? '' : 'disabled'}>
@@ -270,7 +270,7 @@
                     </form>
 
                     <!-- Farmer Registration Form -->
-                    <form id="formFarmer" action="register/farmer" method="POST" style="${param.role == 'farmer' ? '' : 'display:none;'}">
+                    <form id="formFarmer" action="${pageContext.request.contextPath}/register/farmer" method="POST" style="${param.role == 'farmer' ? '' : 'display:none;'}">
                         <div class="mb-3">
                             <label for="farmerName" class="form-label">Full Name</label>
                             <input type="text" class="form-control border-2" id="farmerName" name="name" placeholder="Ramesh Patel" required ${param.role == 'farmer' ? '' : 'disabled'}>
